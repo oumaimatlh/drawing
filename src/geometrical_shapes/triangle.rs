@@ -38,3 +38,25 @@ impl Drawable for Triangle {
         Color::rgb(self.color.0, self.color.1, self.color.2)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::super::*;
+
+    #[test]
+    fn test_triangle_draws_simple_triangle() {
+        let point1 = Point::new(2, 2);
+        let point2 = Point::new(8, 2);
+        let point3 = Point::new(5, 6);
+        let triangle = Triangle::new(&point1, &point2, &point3);
+        let mut image = Image::blank(10, 10);
+
+        triangle.draw(&mut image);
+
+        let color = triangle.color();
+        for (x, y) in [(2, 2), (5, 2), (8, 2), (5, 6)] {
+            let pixel = image.get_pixel(x, y).unwrap();
+            assert_eq!((pixel.r, pixel.g, pixel.b), (color.r, color.g, color.b));
+        }
+    }
+}
