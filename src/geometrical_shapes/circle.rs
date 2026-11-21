@@ -5,6 +5,7 @@ use super::*;
 pub struct Circle {
     pub center: Point,
     pub radius: i32,
+    color: (u8, u8, u8),
 }
 impl Circle {
     #[allow(dead_code)]
@@ -12,6 +13,7 @@ impl Circle {
         Circle {
             center: *c,
             radius: r,
+            color: super::random_color(),
         }
     }
 
@@ -24,6 +26,7 @@ impl Circle {
         Circle {
             center,
             radius,
+            color: super::random_color(),
         }
     }
 }
@@ -49,8 +52,7 @@ impl Drawable for Circle {
     }
 
     fn color(&self) -> Color {
-        Color::rgb(255, 196, 221)
-
+        Color::rgb(self.color.0, self.color.1, self.color.2)
     }
 }
 
