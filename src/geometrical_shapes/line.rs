@@ -7,7 +7,6 @@ pub struct Line {
     pub color: (u8, u8, u8),
 }
 impl Line {
-    #[allow(dead_code)]
     pub fn new(p1: &Point, p2: &Point) -> Line {
         Line {
             point1: *p1,
