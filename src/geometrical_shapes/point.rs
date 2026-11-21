@@ -40,9 +40,14 @@ mod tests {
     use super::super::*;
     #[test]
     fn test_point_random() {
-        let point = Point::random(1000, 1000);
+        let width = 37;
+        let height = 19;
 
-        assert!(point.x >= 0 && point.x < 1000);
-        assert!(point.y >= 0 && point.y < 1000);
+        for _ in 0..100 {
+            let point = Point::random(width, height);
+
+            assert!(point.x >= 0 && point.x < width);
+            assert!(point.y >= 0 && point.y < height);
+        }
     }
 }

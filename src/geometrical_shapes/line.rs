@@ -75,13 +75,29 @@ mod tests {
     use super::super::*;
     #[test]
     fn test_line_random() {
-        let line = Line::random(1000, 1000);
+        let width = 37;
+        let height = 19;
 
-        assert!(line.point1.x >= 0 && line.point1.x < 1000);
-        assert!(line.point1.y >= 0 && line.point1.y < 1000);
+        for _ in 0..100 {
+            let line = Line::random(width, height);
 
-        assert!(line.point2.x >= 0 && line.point2.x < 1000);
-        assert!(line.point2.y >= 0 && line.point2.y < 1000);
+            assert!(line.point1.x >= 0 && line.point1.x < width);
+            assert!(line.point1.y >= 0 && line.point1.y < height);
+            assert!(line.point2.x >= 0 && line.point2.x < width);
+            assert!(line.point2.y >= 0 && line.point2.y < height);
+        }
     }
 
+    #[test]
+    fn test_line_with_identical_points_draws_one_pixel() {
+        let point = Point::new(4, 4);
+        let line = Line::new(&point, &point);
+        let mut image = Image::blank(10, 10);
+
+        line.draw(&mut image);
+
+        let pixel = image.get_pixel(4, 4).unwrap();
+        let color = line.color();
+        assert_eq!((pixel.r, pixel.g, pixel.b), (color.r, color.g, color.b));
+    }
 }

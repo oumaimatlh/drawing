@@ -63,9 +63,14 @@ mod tests {
 
     #[test]
     fn test_circle_random() {
-        let circle = Circle::random(1000, 1000);
+        let width = 37;
+        let height = 19;
 
-        assert!(circle.center.x >= 0 && circle.center.x < 1000);
-        assert!(circle.center.y >= 0 && circle.center.y < 1000);
+        for _ in 0..100 {
+            let circle = Circle::random(width, height);
+
+            assert!(circle.center.x >= 0 && circle.center.x < width);
+            assert!(circle.center.y >= 0 && circle.center.y < height);
+        }
     }
 }
