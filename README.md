@@ -81,6 +81,3 @@ Learn how to organize a Rust project and implement reusable geometric drawing lo
 
 ---
 
-## 👤 Author
-
-Developed by **Ouaaitalla** and **Otalhaou**.
